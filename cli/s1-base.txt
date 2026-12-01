@@ -1,0 +1,18 @@
+# simple_switch_CLI runtime rules for switch s1 (Thrift port 9090).
+# Blank lines and '#' comment lines are stripped by harness/lab4.py before
+# feeding commands to simple_switch_CLI.
+#
+# Topology on s1:
+#   port 1 (00:00:00:01:01:00) <-> h1 (10.0.1.1/24, 00:00:0a:00:01:01)
+#   port 2 (00:00:00:01:02:00) <-> h2 (10.0.1.2/24, 00:00:0a:00:01:02)
+#   port 3 (00:00:00:01:03:00) <-> s2 port 3 (00:00:00:02:03:00) [primary inter-switch link]
+#   port 4 (00:00:00:01:04:00) <-> s2 port 4 (00:00:00:02:04:00) [summary/backup link]
+
+# TODO (B1/B2/B4): write simple_switch_CLI commands for s1:
+#   1. Clear dmac_exact and ipv4_lpm (so re-applying is idempotent) and set table defaults.
+#   2. Add exact L2 entries in dmac_exact for h1 (port 1) and h2 (port 2).
+#   3. Add LPM routes in ipv4_lpm:
+#        - 10.0.1.1/32 and 10.0.1.2/32 to h1 and h2
+#        - 10.0.3.0/24 via s2 port 3 (00:00:00:02:03:00, port 3)
+#        - 10.0.0.0/16 summary route via s2 port 4 (00:00:00:02:04:00, port 4)
+#   4. Seed switch_id_reg[0] to 101 with register_write.

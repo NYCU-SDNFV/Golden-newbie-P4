@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "channel": "newbie",
+  "version": "0.1.0",
+  "tag": "newbie-v0.1.0",
+  "template": "NYCU-SDNFV/Golden-newbie-P4",
+  "source_sha": "567615ff8c45deb4e7ae8981ec25847ceaa4f6e2",
+  "minimum_version": "0.1.0"
+}

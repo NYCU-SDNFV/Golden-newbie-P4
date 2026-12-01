@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "name": "P4",
+  "lab": 4,
+  "assignment": "lab4-p4",
+  "checks": 13,
+  "environment": "toolchain"
+}

@@ -1,0 +1,12 @@
+# simple_switch_CLI ternary ACL policy for switch s1 (Thrift port 9090).
+#
+# Required policy on acl_ternary (key: src_addr, dst_addr, protocol):
+#   - Allow ICMP (protocol 1) from h2 (10.0.1.2/32) to h3 (10.0.3.1/32) with NoAction.
+#   - Block ICMP (protocol 1) from subnet 10.0.1.0/24 to h3 (10.0.3.1/32) with acl_drop.
+#   - Leave all other traffic (such as UDP from h1 to h3) permitted by default NoAction.
+#
+# Check how BMv2 simple_switch_CLI orders ternary priority integers (smaller vs larger)!
+
+# TODO (B3): clear acl_ternary, set default NoAction, and add the two ternary rules
+# using value&&&mask syntax and explicit priority numbers so h2->h3 ICMP passes while
+# h1->h3 ICMP is dropped (and h1->h3 UDP still passes).

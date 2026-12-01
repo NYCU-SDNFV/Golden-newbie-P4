@@ -1,0 +1,15 @@
+# simple_switch_CLI runtime rules for switch s2 (Thrift port 9091).
+#
+# Topology on s2:
+#   port 1 (00:00:00:02:01:00) <-> h3 (10.0.3.1/24, 00:00:0a:00:03:01)
+#   port 2 (00:00:00:02:02:00) <-> h4 (10.0.2.1/24, 00:00:0a:00:02:01)
+#   port 3 (00:00:00:02:03:00) <-> s1 port 3 (00:00:00:01:03:00) [primary inter-switch link]
+#   port 4 (00:00:00:02:04:00) <-> s1 port 4 (00:00:00:01:04:00) [summary/backup link]
+
+# TODO (B2/B4): write simple_switch_CLI commands for s2:
+#   1. Clear dmac_exact and ipv4_lpm and set table defaults.
+#   2. Add LPM routes in ipv4_lpm:
+#        - 10.0.3.1/32 to h3 (port 1) and 10.0.2.1/32 to h4 (port 2)
+#        - 10.0.1.0/24 via s1 port 3 (00:00:00:01:03:00, port 3)
+#        - 10.0.0.0/16 summary route via s1 port 4 (00:00:00:01:04:00, port 4)
+#   3. Seed switch_id_reg[0] to 102 with register_write.

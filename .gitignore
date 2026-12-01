@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.log
+.env
+id_rsa
+*.pem
+*.solution.*
+LAB*-SOLUTION.md
+build/
+results/
+captures/
+result.json
+release-body.md
+poc-outcomes.json
+.pyright*
